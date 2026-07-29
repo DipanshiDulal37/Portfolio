@@ -1,0 +1,202 @@
+// ============================================================
+// Navbar — Sticky navigation with glass effect
+// ============================================================
+
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Download, Eye, Sun, Moon } from 'lucide-react';
+import { navItems, heroData } from '../../data/portfolio';
+import { useTheme } from '../../hooks/useTheme';
+
+export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const { theme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Track active section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' }
+    );
+
+    navItems.forEach((item) => {
+      const el = document.getElementById(item.href);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (href: string) => {
+    const el = document.getElementById(href);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setIsMobileOpen(false);
+    }
+  };
+
+  return (
+    <>
+      <motion.nav
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
+          isScrolled
+            ? 'border-b border-[var(--card-border)] bg-[var(--nav-bg)] backdrop-blur-2xl shadow-lg shadow-black/5'
+            : 'bg-transparent'
+        }`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          {/* Logo */}
+          <button
+            onClick={() => scrollToSection('hero')}
+            className="font-['Space_Grotesk'] text-xl font-bold text-[var(--text-color)] transition-colors hover:text-blue-500"
+          >
+            <span className="text-blue-500">&lt;</span>
+            Dipanshi
+            <span className="text-violet-500">/</span>
+            <span className="text-blue-500">&gt;</span>
+          </button>
+
+          {/* Desktop Menu */}
+          <div className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => (
+              <button
+                key={item.href}
+                onClick={() => scrollToSection(item.href)}
+                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-300 ${
+                  activeSection === item.href
+                    ? 'text-[var(--text-color)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-color)]'
+                }`}
+              >
+                {activeSection === item.href && (
+                  <motion.div
+                    layoutId="activeSection"
+                    className="absolute inset-0 rounded-lg bg-[var(--text-color)]/[0.08]"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            ))}
+
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="ml-2 mr-1 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all hover:bg-[var(--text-color)]/[0.08] hover:border-[var(--text-color)]/[0.2]"
+              aria-label="Toggle theme mode"
+            >
+              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-600" />}
+            </button>
+
+            {/* Resume buttons */}
+            <a
+              href={heroData.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-all duration-300 hover:border-[var(--text-color)]/[0.2] hover:bg-[var(--text-color)]/[0.08] hover:text-[var(--text-color)]"
+            >
+              <Eye size={14} />
+              View Resume
+            </a>
+            <a
+              href={heroData.resumeUrl}
+              download
+              className="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#00F0FF] to-[#FF007F] px-3.5 py-2 text-sm font-bold text-slate-950 transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/20"
+            >
+              <Download size={14} />
+              Download
+            </a>
+          </div>
+
+          {/* Mobile Right Controls */}
+          <div className="flex items-center gap-3 md:hidden">
+            {/* Theme Toggle (Mobile) */}
+            <button
+              onClick={toggleTheme}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
+              aria-label="Toggle theme mode"
+            >
+              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-600" />}
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="text-[var(--text-color)]"
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+      </motion.nav>
+
+      {/* Mobile Menu Drawer */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <motion.div
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-[var(--bg-color)]/98 backdrop-blur-2xl md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {navItems.map((item, i) => (
+              <motion.button
+                key={item.href}
+                onClick={() => scrollToSection(item.href)}
+                className={`text-2xl font-medium transition-colors ${
+                  activeSection === item.href ? 'text-blue-500 font-bold' : 'text-[var(--text-secondary)] hover:text-[var(--text-color)]'
+                }`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
+              >
+                {item.label}
+              </motion.button>
+            ))}
+            <div className="mt-4 flex flex-col gap-3 w-64">
+              <a
+                href={heroData.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] px-6 py-3 text-sm font-medium text-[var(--text-color)]"
+              >
+                <Eye size={16} />
+                View Resume
+              </a>
+              <a
+                href={heroData.resumeUrl}
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00F0FF] to-[#FF007F] px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-pink-500/10"
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
