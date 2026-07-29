@@ -147,3 +147,36 @@ html.light {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* ─── Voice Assistant Animations ────────────────────────── */
+@keyframes voice-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes waveform-bar {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-voice-pulse {
+  animation: voice-pulse 1.4s ease-out infinite;
+}
+
+.animate-waveform {
+  animation: waveform-bar 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
