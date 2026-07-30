@@ -3,11 +3,12 @@
 // ============================================================
 
 import { motion } from 'framer-motion';
-import { Building2, Calendar, Briefcase, CheckCircle2, MapPin, Zap } from 'lucide-react';
+import { Calendar, Briefcase, CheckCircle2, MapPin, Zap } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { internshipData } from '../../data/portfolio';
 import SectionTitle from '../ui/SectionTitle';
 import GlassCard from '../ui/GlassCard';
+import ScalezixLogo from '../ui/ScalezixLogo';
 
 export default function Internship() {
   const { ref, isVisible } = useScrollReveal();
@@ -24,23 +25,20 @@ export default function Internship() {
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <GlassCard className="overflow-hidden transition-all duration-300 hover:border-purple-500/20 hover:shadow-xl hover:shadow-purple-500/5">
+          <GlassCard className="overflow-hidden transition-all duration-300 hover:border-pink-500/30 hover:shadow-xl hover:shadow-pink-500/10">
             {/* Header gradient bar */}
-            <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-purple-500 to-green-500" />
+            <div className="h-1 w-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400" />
 
             <div className="p-8 lg:p-10">
               {/* Company Header */}
               <div className="mb-8 flex flex-wrap items-start gap-6">
-                {/* Company logo placeholder */}
+                {/* Scalezix Color Logo Badge */}
                 <motion.div
-                  className="flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-500/20"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(139,92,246,0.15))',
-                    boxShadow: '0 0 30px rgba(59,130,246,0.1)',
-                  }}
-                  whileHover={{ scale: 1.05 }}
+                  className="flex h-20 w-20 items-center justify-center rounded-2xl border border-pink-500/30 bg-gradient-to-br from-pink-500/15 via-purple-500/15 to-cyan-500/15 p-3 shadow-lg shadow-pink-500/20 backdrop-blur-xl"
+                  whileHover={{ scale: 1.08, rotate: 3 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 >
-                  <Building2 size={32} className="text-blue-400" />
+                  <ScalezixLogo className="h-14 w-14" />
                 </motion.div>
 
                 <div className="flex-1">
@@ -48,14 +46,14 @@ export default function Internship() {
                     <h3 className="font-['Space_Grotesk'] text-2xl font-bold text-[var(--text-color)]">
                       {internshipData.company}
                     </h3>
-                    <span className="rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400">
+                    <span className="rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400 shadow-sm shadow-green-500/20">
                       ✓ Completed
                     </span>
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-5 text-sm text-[var(--text-secondary)]">
                     <span className="flex items-center gap-1.5">
-                      <Briefcase size={14} className="text-blue-400" />
+                      <Briefcase size={14} className="text-pink-400" />
                       <span className="font-medium text-[var(--text-color)]">{internshipData.role}</span>
                     </span>
                     <span className="flex items-center gap-1.5">
@@ -73,13 +71,13 @@ export default function Internship() {
               {/* Timeline of highlights */}
               <div className="mb-8">
                 <h4 className="mb-5 flex items-center gap-2 font-['Space_Grotesk'] text-lg font-semibold text-[var(--text-color)]">
-                  <Zap size={18} className="text-blue-400" />
+                  <Zap size={18} className="text-pink-400" />
                   Key Highlights &amp; Responsibilities
                 </h4>
 
                 <div className="relative pl-6">
                   {/* Vertical line */}
-                  <div className="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/50 via-purple-500/50 to-transparent" />
+                  <div className="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-pink-500/50 via-purple-500/50 to-transparent" />
 
                   <div className="space-y-4">
                     {internshipData.highlights.map((highlight, i) => (
@@ -90,11 +88,10 @@ export default function Internship() {
                         animate={isVisible ? { opacity: 1, x: 0 } : {}}
                         transition={{ delay: 0.2 + i * 0.09 }}
                       >
-                        {/* Timeline dot */}
-                        <div
-                          className="absolute -left-6 top-1.5 flex h-3 w-3 items-center justify-center rounded-full border border-blue-500/40"
-                          style={{ background: 'rgba(59,130,246,0.2)' }}
-                        />
+                        {/* Colorful Timeline dot */}
+                        <div className="absolute -left-[27px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-pink-500/60 bg-gradient-to-r from-pink-500/30 to-purple-500/30 shadow-sm shadow-pink-500/30">
+                          <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
+                        </div>
 
                         <CheckCircle2 size={15} className="mt-0.5 flex-shrink-0 text-green-400" />
                         <span className="text-sm leading-relaxed text-[var(--text-secondary)]">{highlight}</span>
