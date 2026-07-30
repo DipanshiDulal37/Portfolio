@@ -40,7 +40,7 @@ export default function Hero() {
       <AnimatedGrid />
 
       {/* Main content */}
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-12 px-6 pt-20 lg:flex-row lg:gap-20 lg:pt-0">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-12 px-6 pt-28 pb-16 lg:flex-row lg:gap-20 lg:pt-28">
         {/* Left — Text content */}
         <motion.div
           className="flex-1 text-center lg:text-left"

@@ -93,6 +93,7 @@ export default function Internship() {
                           <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
                         </div>
 
+                        <ScalezixLogo className="mt-0.5 h-4 w-4 flex-shrink-0" />
                         <span className="text-sm leading-relaxed text-[var(--text-secondary)]">{highlight}</span>
                       </motion.div>
                     ))}

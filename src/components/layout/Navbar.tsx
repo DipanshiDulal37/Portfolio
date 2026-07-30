@@ -57,7 +57,7 @@ export default function Navbar() {
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
           isScrolled
             ? 'border-b border-[var(--card-border)] bg-[var(--nav-bg)] backdrop-blur-2xl shadow-lg shadow-blue-900/5'
-            : 'bg-transparent'
+            : 'border-b border-[var(--card-border)]/40 bg-[var(--bg-color)]/70 backdrop-blur-xl'
         }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
