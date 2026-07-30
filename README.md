@@ -1,4 +1,4 @@
-# PranavOS — AI Engineer Portfolio
+# DipanshiOS — AI Engineer Portfolio
 
 A world-class, premium portfolio website styled as an AI Operating System interface.  
 Built with React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, and GSAP.
@@ -101,4 +101,4 @@ The `vercel.json` is already configured for SPA routing.
 
 ## 📄 License
 
-MIT — Built by Pranav Jain
+MIT — Built for Dipanshi Dulal

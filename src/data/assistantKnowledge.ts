@@ -54,7 +54,7 @@ export const knowledgeBase: AssistantQA[] = [
   {
     keywords: ['github', 'repo', 'repository', 'code', 'open source'],
     response:
-      "You can find Dipanshi's code repositories on GitHub: [github.com/DipanshiDulal37](https://github.com/DipanshiDulal37). She also contributed to the collaborative repository: [github.com/jainpranav17](https://github.com/jainpranav17).",
+      "You can find Dipanshi's code repositories on GitHub: [github.com/DipanshiDulal37](https://github.com/DipanshiDulal37).",
   },
   {
     keywords: ['linkedin', 'connect', 'network', 'professional'],

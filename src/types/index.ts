@@ -1,5 +1,5 @@
 // ============================================================
-// PranavOS — Type Definitions
+// DipanshiOS — Type Definitions
 // ============================================================
 
 export interface Project {

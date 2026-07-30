@@ -1,5 +1,5 @@
 // ============================================================
-// LoadingScreen — Animated boot sequence
+// LoadingScreen — Animated boot sequence (Blue/Purple theme)
 // ============================================================
 
 import { useEffect, useState } from 'react';
@@ -16,10 +16,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
-    const totalDuration = 3000; // 3 seconds total
+    const totalDuration = 3200;
     const messageInterval = totalDuration / loadingMessages.length;
 
-    // Progress bar animation
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -30,7 +29,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       });
     }, totalDuration / 100);
 
-    // Message cycling
     const messageTimer = setInterval(() => {
       setCurrentMessage((prev) => {
         if (prev >= loadingMessages.length - 1) {
@@ -41,7 +39,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       });
     }, messageInterval);
 
-    // Complete
     const completeTimer = setTimeout(() => {
       setIsComplete(true);
       setTimeout(onComplete, 600);
@@ -58,36 +55,66 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
     <AnimatePresence>
       {!isComplete && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050816]"
-          exit={{ opacity: 0, scale: 1.05 }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0F1E]"
+          exit={{ opacity: 0, scale: 1.04 }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
         >
+          {/* Background glow */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(59,130,246,0.06) 0%, transparent 70%)',
+            }}
+          />
+
           {/* Logo */}
           <motion.div
-            className="mb-12"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
+            className="mb-12 text-center"
+            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="font-['Space_Grotesk'] text-3xl font-bold text-white">
-              <span className="text-blue-400">&lt;</span>
-              DipanshiOS
-              <span className="text-violet-400">/</span>
-              <span className="text-blue-400">&gt;</span>
+            {/* Spinning ring behind logo */}
+            <div className="relative inline-flex">
+              <motion.div
+                className="absolute inset-0 rounded-full border border-blue-500/20"
+                style={{ margin: '-16px' }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+              />
+              <motion.div
+                className="absolute inset-0 rounded-full border border-purple-500/10"
+                style={{ margin: '-32px' }}
+                animate={{ rotate: -360 }}
+                transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
+              />
+
+              <div className="font-['Space_Grotesk'] text-3xl font-bold text-white">
+                <span className="text-blue-400">&lt;</span>
+                DipanshiOS
+                <span className="text-purple-400">/</span>
+                <span className="text-blue-400">&gt;</span>
+              </div>
             </div>
+
+            <p className="mt-3 font-mono text-xs text-slate-500 tracking-widest">
+              AI · DEVELOPER · PORTFOLIO
+            </p>
           </motion.div>
 
           {/* Messages */}
-          <div className="mb-8 h-8">
+          <div className="mb-8 h-6">
             <AnimatePresence mode="wait">
               <motion.p
                 key={currentMessage}
-                className="font-mono text-sm text-slate-400"
-                initial={{ opacity: 0, y: 10 }}
+                className="font-mono text-xs text-slate-400"
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25 }}
               >
+                <span className="mr-1.5 text-blue-500">&gt;</span>
                 {loadingMessages[currentMessage]}
               </motion.p>
             </AnimatePresence>
@@ -95,27 +122,35 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
           {/* Progress Bar */}
           <div className="w-64">
-            <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
+            <div className="h-0.5 overflow-hidden rounded-full bg-white/[0.05]">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-[#00F0FF] to-[#FF007F]"
+                className="h-full rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-blue-400"
                 style={{ width: `${progress}%` }}
                 transition={{ ease: 'easeOut' }}
               />
             </div>
-            <p className="mt-3 text-center font-mono text-xs text-slate-600">{progress}%</p>
+            <div className="mt-3 flex items-center justify-between">
+              <span className="font-mono text-[10px] text-slate-600">{progress}%</span>
+              <span className="font-mono text-[10px] text-slate-600">
+                {progress < 100 ? 'Loading...' : 'Ready'}
+              </span>
+            </div>
           </div>
 
           {/* Decorative dots */}
-          <div className="mt-12 flex gap-2">
+          <div className="mt-10 flex gap-2">
             {[0, 1, 2].map((i) => (
               <motion.div
                 key={i}
-                className="h-1.5 w-1.5 rounded-full bg-blue-400"
-                animate={{ opacity: [0.2, 1, 0.2] }}
+                className="h-1.5 w-1.5 rounded-full"
+                style={{
+                  background: i === 0 ? '#3B82F6' : i === 1 ? '#8B5CF6' : '#22C55E',
+                }}
+                animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.2, 0.8] }}
                 transition={{
                   duration: 1.5,
                   repeat: Infinity,
-                  delay: i * 0.2,
+                  delay: i * 0.25,
                 }}
               />
             ))}

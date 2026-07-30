@@ -1,5 +1,5 @@
 // ============================================================
-// FloatingParticles — Canvas-based particle system
+// FloatingParticles — Canvas-based particle system (Blue/Purple)
 // ============================================================
 
 import { useEffect, useRef } from 'react';
@@ -12,6 +12,7 @@ interface Particle {
   radius: number;
   opacity: number;
   color: string;
+  hue: number;
 }
 
 interface FloatingParticlesProps {
@@ -40,7 +41,7 @@ export default function FloatingParticles({ count = 80, className = '' }: Floati
     resize();
     window.addEventListener('resize', resize);
 
-    // Track mouse coordinates for cursor interactive connection lines
+    // Track mouse coordinates for interactive connection lines
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current.x = e.clientX;
       mouseRef.current.y = e.clientY;
@@ -54,17 +55,32 @@ export default function FloatingParticles({ count = 80, className = '' }: Floati
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    // Initialize particles with neon colors
+    // Blue/Purple/Indigo particle colors
+    const particleColors = [
+      'rgba(59, 130, 246, ',    // Blue
+      'rgba(139, 92, 246, ',    // Purple
+      'rgba(99, 102, 241, ',    // Indigo
+      'rgba(34, 197, 94, ',     // Green (rare)
+    ];
+
+    // Initialize particles
     particlesRef.current = Array.from({ length: count }, () => {
-      const isPink = Math.random() > 0.5;
+      const rand = Math.random();
+      let colorIndex: number;
+      if (rand < 0.4) colorIndex = 0;       // 40% blue
+      else if (rand < 0.75) colorIndex = 1; // 35% purple
+      else if (rand < 0.93) colorIndex = 2; // 18% indigo
+      else colorIndex = 3;                   // 7% green
+
       return {
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 2 + 0.8,
-        opacity: Math.random() * 0.4 + 0.2,
-        color: isPink ? 'rgba(255, 0, 127, ' : 'rgba(0, 240, 255, ',
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.8 + 0.6,
+        opacity: Math.random() * 0.45 + 0.15,
+        color: particleColors[colorIndex],
+        hue: colorIndex,
       };
     });
 
@@ -84,16 +100,16 @@ export default function FloatingParticles({ count = 80, className = '' }: Floati
         if (p.y < 0) p.y = canvas.height;
         if (p.y > canvas.height) p.y = 0;
 
-        // Subtle mouse repulsion effect
+        // Subtle mouse repulsion
         if (mouse.x > -1000) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            const force = (120 - dist) / 120;
+          if (dist < 100) {
+            const force = (100 - dist) / 100;
             const angle = Math.atan2(dy, dx);
-            p.x += Math.cos(angle) * force * 1.5;
-            p.y += Math.sin(angle) * force * 1.5;
+            p.x += Math.cos(angle) * force * 1.2;
+            p.y += Math.sin(angle) * force * 1.2;
           }
         }
 
@@ -103,39 +119,37 @@ export default function FloatingParticles({ count = 80, className = '' }: Floati
         ctx.fill();
       });
 
-      // Draw lines between close particles (constellation nodes)
+      // Draw constellation lines between close particles
       particlesRef.current.forEach((a, i) => {
         particlesRef.current.slice(i + 1).forEach((b) => {
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 140) {
+          if (dist < 130) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            const lineOpacity = 0.08 * (1 - dist / 140);
-            // Blend color if matching, otherwise merge to purple neon glow
-            ctx.strokeStyle = a.color === b.color 
-              ? `${a.color}${lineOpacity})` 
-              : `rgba(139, 92, 246, ${lineOpacity})`;
+            const lineOpacity = 0.07 * (1 - dist / 130);
+            // Blue-purple blend for connecting lines
+            ctx.strokeStyle = `rgba(99, 102, 241, ${lineOpacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         });
       });
 
-      // Draw connection lines to user mouse cursor
+      // Mouse cursor connection lines
       if (mouse.x > -1000) {
         particlesRef.current.forEach((p) => {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 180) {
+          if (dist < 160) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(0, 240, 255, ${0.12 * (1 - dist / 180)})`;
-            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - dist / 160)})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         });

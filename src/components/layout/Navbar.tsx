@@ -1,5 +1,5 @@
 // ============================================================
-// Navbar — Sticky navigation with glass effect
+// Navbar — Sticky navigation (Blue/Purple theme)
 // ============================================================
 
 import { useEffect, useState } from 'react';
@@ -18,12 +18,11 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Track active section
+  // Track active section via IntersectionObserver
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -57,7 +56,7 @@ export default function Navbar() {
       <motion.nav
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'border-b border-[var(--card-border)] bg-[var(--nav-bg)] backdrop-blur-2xl shadow-lg shadow-black/5'
+            ? 'border-b border-[var(--card-border)] bg-[var(--nav-bg)] backdrop-blur-2xl shadow-lg shadow-blue-900/5'
             : 'bg-transparent'
         }`}
         initial={{ y: -100 }}
@@ -68,16 +67,16 @@ export default function Navbar() {
           {/* Logo */}
           <button
             onClick={() => scrollToSection('hero')}
-            className="font-['Space_Grotesk'] text-xl font-bold text-[var(--text-color)] transition-colors hover:text-blue-500"
+            className="font-['Space_Grotesk'] text-xl font-bold text-[var(--text-color)] transition-colors hover:opacity-80"
           >
             <span className="text-blue-500">&lt;</span>
             Dipanshi
-            <span className="text-violet-500">/</span>
+            <span className="text-purple-500">/</span>
             <span className="text-blue-500">&gt;</span>
           </button>
 
           {/* Desktop Menu */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-0.5 md:flex">
             {navItems.map((item) => (
               <button
                 key={item.href}
@@ -91,7 +90,7 @@ export default function Navbar() {
                 {activeSection === item.href && (
                   <motion.div
                     layoutId="activeSection"
-                    className="absolute inset-0 rounded-lg bg-[var(--text-color)]/[0.08]"
+                    className="absolute inset-0 rounded-lg bg-blue-500/10 border border-blue-500/20"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -102,10 +101,10 @@ export default function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="ml-2 mr-1 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all hover:bg-[var(--text-color)]/[0.08] hover:border-[var(--text-color)]/[0.2]"
+              className="ml-2 mr-1 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all hover:bg-blue-500/10 hover:border-blue-500/30"
               aria-label="Toggle theme mode"
             >
-              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-600" />}
+              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-500" />}
             </button>
 
             {/* Resume buttons */}
@@ -113,15 +112,15 @@ export default function Navbar() {
               href={heroData.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-all duration-300 hover:border-[var(--text-color)]/[0.2] hover:bg-[var(--text-color)]/[0.08] hover:text-[var(--text-color)]"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-all duration-300 hover:border-blue-500/30 hover:bg-blue-500/10 hover:text-blue-400"
             >
               <Eye size={14} />
-              View Resume
+              Resume
             </a>
             <a
               href={heroData.resumeUrl}
               download
-              className="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#00F0FF] to-[#FF007F] px-3.5 py-2 text-sm font-bold text-slate-950 transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/20"
+              className="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-3.5 py-2 text-sm font-bold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:brightness-110"
             >
               <Download size={14} />
               Download
@@ -136,16 +135,16 @@ export default function Navbar() {
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
               aria-label="Toggle theme mode"
             >
-              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-600" />}
+              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-500" />}
             </button>
 
             {/* Mobile Menu Button */}
             <button
-              className="text-[var(--text-color)]"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               aria-label="Toggle navigation menu"
             >
-              {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
@@ -159,14 +158,16 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
             {navItems.map((item, i) => (
               <motion.button
                 key={item.href}
                 onClick={() => scrollToSection(item.href)}
-                className={`text-2xl font-medium transition-colors ${
-                  activeSection === item.href ? 'text-blue-500 font-bold' : 'text-[var(--text-secondary)] hover:text-[var(--text-color)]'
+                className={`text-2xl font-['Space_Grotesk'] font-semibold transition-colors ${
+                  activeSection === item.href
+                    ? 'bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-color)]'
                 }`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -188,7 +189,7 @@ export default function Navbar() {
               <a
                 href={heroData.resumeUrl}
                 download
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00F0FF] to-[#FF007F] px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-pink-500/10"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20"
               >
                 <Download size={16} />
                 Download Resume

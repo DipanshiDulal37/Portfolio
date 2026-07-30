@@ -23,7 +23,7 @@ import type { AssistantMessage } from '../../types';
 // ── Waveform Visualiser (animated bars) ──────────────────────
 function WaveformVisualizer({ active, color }: { active: boolean; color: 'cyan' | 'pink' }) {
   const bars = [3, 5, 8, 5, 9, 4, 7, 5, 3, 6, 8, 4];
-  const gradientId = color === 'cyan' ? '#00F0FF' : '#FF007F';
+  const gradientId = color === 'cyan' ? '#3B82F6' : '#8B5CF6';
   return (
     <div className="flex items-center gap-[2px]" aria-hidden>
       {bars.map((h, i) => (
@@ -61,7 +61,7 @@ function PulseRing({ active }: { active: boolean }) {
           key={i}
           className="absolute inset-0 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(0,240,255,0.4) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(59,130,246,0.4) 0%, transparent 70%)',
           }}
           animate={{ scale: [1, 1.8 + i * 0.3], opacity: [0.6, 0] }}
           transition={{
@@ -91,14 +91,14 @@ function SpeakButton({
   return (
     <motion.button
       onClick={() => onSpeak(text, text.slice(0, 20))}
-      className="mt-1 flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-slate-500 transition-all hover:text-cyan-400"
+      className="mt-1 flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-slate-500 transition-all hover:text-blue-400"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       aria-label="Speak this message"
       title="Read aloud"
     >
       {isThisActive && isSpeaking ? (
-        <VolumeX size={10} className="text-pink-400" />
+        <VolumeX size={10} className="text-purple-400" />
       ) : (
         <Volume2 size={10} />
       )}
@@ -129,7 +129,7 @@ function MessageContent({ content }: { content: string }) {
                   href={linkMatch[2]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300"
+                  className="text-blue-400 underline underline-offset-2 hover:text-blue-300"
                 >
                   {linkMatch[1]}
                 </a>
@@ -261,16 +261,16 @@ export default function AIAssistant() {
       : '● Online';
 
   const statusColor = voice.isListening
-    ? 'text-cyan-400'
+    ? 'text-blue-400'
     : voice.isSpeaking
-      ? 'text-pink-400'
+      ? 'text-purple-400'
       : 'text-green-400';
 
   return (
     <>
       {/* ── Floating Chat Bubble ─────────────────────────── */}
       <motion.button
-        className="fixed right-6 bottom-24 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-[#00F0FF] to-[#FF007F] text-slate-950 shadow-lg shadow-pink-500/25"
+        className="fixed right-6 bottom-24 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500/30"
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -294,10 +294,10 @@ export default function AIAssistant() {
           >
             {/* ── Header ───────────────────────────────────── */}
             <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-4">
-              <div className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#00F0FF] to-[#FF007F] text-slate-950">
+              <div className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 text-white">
                 <Sparkles size={18} />
                 {(voice.isListening || voice.isSpeaking) && (
-                  <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-cyan-400 ring-2 ring-[#0a0f1e] animate-pulse" />
+                  <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-blue-400 ring-2 ring-[#0a0f1e] animate-pulse" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
@@ -322,7 +322,7 @@ export default function AIAssistant() {
             <AnimatePresence>
               {voice.isListening && (
                 <motion.div
-                  className="flex items-center justify-center gap-2 border-b border-cyan-400/20 bg-cyan-400/10 py-2 text-xs font-medium text-cyan-300"
+                  className="flex items-center justify-center gap-2 border-b border-blue-400/20 bg-blue-400/10 py-2 text-xs font-medium text-blue-300"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -333,7 +333,7 @@ export default function AIAssistant() {
               )}
               {voice.isSpeaking && !voice.isListening && (
                 <motion.div
-                  className="flex items-center justify-center gap-2 border-b border-pink-400/20 bg-pink-400/10 py-2 text-xs font-medium text-pink-300"
+                  className="flex items-center justify-center gap-2 border-b border-purple-400/20 bg-purple-400/10 py-2 text-xs font-medium text-purple-300"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -342,7 +342,7 @@ export default function AIAssistant() {
                   Speaking response...
                   <button
                     onClick={() => { voice.cancelSpeech(); setActiveSpeakId(null); }}
-                    className="ml-1 rounded-full bg-pink-400/20 px-2 py-0.5 text-[10px] hover:bg-pink-400/40 transition-colors"
+                    className="ml-1 rounded-full bg-purple-400/20 px-2 py-0.5 text-[10px] hover:bg-purple-400/40 transition-colors"
                   >
                     Stop
                   </button>
@@ -441,9 +441,9 @@ export default function AIAssistant() {
                     <motion.button
                       onClick={voice.toggleListening}
                       className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-lg transition-all ${
-                        voice.isListening
-                          ? 'bg-gradient-to-r from-[#00F0FF] to-[#FF007F] text-slate-950 shadow-lg shadow-cyan-500/30'
-                          : 'bg-white/[0.08] text-slate-400 hover:bg-white/[0.15] hover:text-cyan-400'
+                          voice.isListening
+                          ? 'bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500/30'
+                          : 'bg-white/[0.08] text-slate-400 hover:bg-white/[0.15] hover:text-blue-400'
                       }`}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}

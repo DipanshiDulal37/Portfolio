@@ -220,7 +220,7 @@ export const projects: Project[] = [
       'Refining UI responsiveness under extreme window dimensions',
     ],
     liveDemo: 'https://social-o-s.vercel.app/',
-    github: 'https://github.com/jainpranav17',
+    github: 'https://github.com/DipanshiDulal37',
     screenshots: [],
   },
 ];
@@ -320,7 +320,7 @@ export const contactInfo = {
 
 // ─── GitHub ─────────────────────────────────────────────────
 export const githubUsername = 'DipanshiDulal37';
-export const githubUsernames = ['DipanshiDulal37', 'jainpranav17'];
+export const githubUsernames = ['DipanshiDulal37'];
 
 // ─── Loading Screen Messages ────────────────────────────────
 export const loadingMessages = [

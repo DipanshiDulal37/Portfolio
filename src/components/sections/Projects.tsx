@@ -1,5 +1,6 @@
 // ============================================================
 // Projects — Mission Logs with case study modals & filtering
+// (Blue/Purple theme)
 // ============================================================
 
 import { useState } from 'react';
@@ -13,19 +14,22 @@ import SectionTitle from '../ui/SectionTitle';
 import GlassCard from '../ui/GlassCard';
 import Button from '../ui/Button';
 
-// Dynamic header gradient mapping for visual premium cards
-const projectVisuals: Record<string, { gradient: string; icon: React.ReactNode }> = {
+// Dynamic header gradient mapping for premium cards
+const projectVisuals: Record<string, { gradient: string; icon: React.ReactNode; accent: string }> = {
   'local-ai-chatbot': {
-    gradient: 'from-blue-600/20 via-indigo-600/20 to-purple-600/30',
-    icon: <Sparkles size={40} className="text-blue-400 drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]" />,
+    gradient: 'from-blue-600/25 via-indigo-600/20 to-purple-600/30',
+    icon: <Sparkles size={44} className="text-blue-400 drop-shadow-[0_0_12px_rgba(59,130,246,0.6)]" />,
+    accent: '#3B82F6',
   },
   'road-to-hybe': {
-    gradient: 'from-purple-600/20 via-pink-600/20 to-rose-600/30',
-    icon: <Music size={40} className="text-pink-400 drop-shadow-[0_0_10px_rgba(244,63,94,0.5)]" />,
+    gradient: 'from-purple-600/25 via-violet-600/20 to-pink-600/30',
+    icon: <Music size={44} className="text-purple-400 drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />,
+    accent: '#8B5CF6',
   },
   'socialos': {
-    gradient: 'from-cyan-600/20 via-teal-600/20 to-emerald-600/30',
-    icon: <AppWindow size={40} className="text-teal-400 drop-shadow-[0_0_10px_rgba(20,184,166,0.5)]" />,
+    gradient: 'from-emerald-600/25 via-teal-600/20 to-green-600/30',
+    icon: <AppWindow size={44} className="text-emerald-400 drop-shadow-[0_0_12px_rgba(34,197,94,0.5)]" />,
+    accent: '#22C55E',
   },
 };
 
@@ -59,38 +63,39 @@ export default function Projects() {
           {/* Search bar */}
           <div className="relative w-full md:w-80">
             <span className="absolute inset-y-0 left-3 flex items-center text-slate-500">
-              <Search size={16} />
+              <Search size={15} />
             </span>
             <input
               type="text"
-              placeholder="Search title or tech stack..."
+              id="project-search"
+              placeholder="Search by title or tech stack..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[var(--card-border)] bg-[var(--text-color)]/[0.03] pl-10 pr-4 py-2.5 text-sm text-[var(--text-color)] placeholder-slate-500 outline-none transition-colors focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
+              className="w-full rounded-xl border border-[var(--card-border)] bg-[var(--text-color)]/[0.03] pl-9 pr-10 py-2.5 text-sm text-[var(--text-color)] placeholder-slate-500 outline-none transition-all focus:border-blue-500/40 focus:ring-1 focus:ring-blue-500/15"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
                 className="absolute inset-y-0 right-3 flex items-center text-slate-500 hover:text-white"
               >
-                <X size={14} />
+                <X size={13} />
               </button>
             )}
           </div>
 
           {/* Filter tabs */}
-          <div className="flex items-center gap-2 p-1 rounded-xl bg-[var(--text-color)]/[0.03] border border-[var(--card-border)] w-full md:w-auto overflow-x-auto">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.03] border border-[var(--card-border)] w-full md:w-auto">
             {[
               { type: 'all', label: 'All Projects' },
-              { type: 'solo', label: 'Solo Projects' },
-              { type: 'team', label: 'Team Projects' },
+              { type: 'solo', label: 'Solo' },
+              { type: 'team', label: 'Team' },
             ].map((btn) => (
               <button
                 key={btn.type}
                 onClick={() => setFilterType(btn.type as 'all' | 'solo' | 'team')}
-                className={`rounded-lg px-4 py-1.5 text-xs font-medium transition-all duration-300 w-full md:w-auto whitespace-nowrap ${
+                className={`rounded-lg px-4 py-2 text-xs font-medium transition-all duration-300 flex-1 md:flex-none whitespace-nowrap ${
                   filterType === btn.type
-                    ? 'bg-blue-500 text-white shadow-md'
+                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-md'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-color)]'
                 }`}
               >
@@ -100,7 +105,7 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Projects Grid with generous spacing */}
+        {/* Projects Grid */}
         <AnimatePresence mode="popLayout">
           {filteredProjects.length > 0 ? (
             <motion.div
@@ -123,7 +128,7 @@ export default function Projects() {
               exit={{ opacity: 0 }}
               className="py-16 text-center text-slate-500"
             >
-              No projects found matching the criteria.
+              No projects found matching your search.
             </motion.div>
           )}
         </AnimatePresence>
@@ -154,7 +159,8 @@ function ProjectCard({
   const { ref, isVisible } = useScrollReveal();
   const visual = projectVisuals[project.id] || {
     gradient: 'from-slate-600/20 to-slate-800/20',
-    icon: <AppWindow size={40} className="text-slate-400" />,
+    icon: <AppWindow size={44} className="text-slate-400" />,
+    accent: '#6B7280',
   };
 
   return (
@@ -163,66 +169,88 @@ function ProjectCard({
       layout
       initial={{ opacity: 0, y: 40 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
-      exit={{ opacity: 0, scale: 0.9 }}
+      exit={{ opacity: 0, scale: 0.92 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="h-full"
     >
       <GlassCard
-        className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:border-blue-500/35 hover:-translate-y-1.5"
+        className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:border-blue-500/30 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/8"
         onClick={onClick}
       >
-        {/* visual header */}
-        <div className={`relative flex h-40 w-full items-center justify-center bg-gradient-to-br ${visual.gradient} border-b border-[var(--card-border)] overflow-hidden`}>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:16px_16px] opacity-40" />
+        {/* Visual header */}
+        <div className={`relative flex h-44 w-full items-center justify-center bg-gradient-to-br ${visual.gradient} border-b border-[var(--card-border)] overflow-hidden`}>
+          {/* Grid overlay */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:18px_18px]" />
+
+          {/* Glow behind icon */}
+          <div
+            className="absolute h-24 w-24 rounded-full opacity-20 blur-xl"
+            style={{ background: visual.accent }}
+          />
+
           <motion.div
             className="relative z-10"
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+            animate={{ y: [0, -7, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           >
             {visual.icon}
           </motion.div>
+
+          {/* Featured badge */}
+          {project.role === 'Featured Project' && (
+            <div className="absolute top-3 right-3">
+              <span className="rounded-full border border-blue-500/40 bg-blue-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-400 backdrop-blur-sm">
+                Featured
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Content pad */}
+        {/* Content */}
         <div className="flex-1 p-6 flex flex-col">
-          {/* Header badges */}
-          <div className="mb-4 flex flex-wrap gap-2 items-center">
-            <span className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-500">
+          {/* Badges */}
+          <div className="mb-3 flex flex-wrap gap-2 items-center">
+            <span className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-400">
               {project.role}
             </span>
             {project.teamSize ? (
-              <span className="flex items-center gap-1 rounded-full bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-500">
-                <Users size={12} />
+              <span className="flex items-center gap-1 rounded-full bg-purple-500/10 px-3 py-1 text-xs font-medium text-purple-400">
+                <Users size={11} />
                 Team ({project.teamSize})
               </span>
             ) : (
-              <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-500">
-                <User size={12} />
+              <span className="flex items-center gap-1 rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400">
+                <User size={11} />
                 Solo
               </span>
             )}
           </div>
 
           {/* Title */}
-          <h3 className="mb-3 font-['Space_Grotesk'] text-2xl font-bold text-[var(--text-color)] transition-colors group-hover:text-blue-500">
+          <h3 className="mb-3 font-['Space_Grotesk'] text-xl font-bold text-[var(--text-color)] transition-colors group-hover:text-blue-400">
             {project.title}
           </h3>
 
           {/* Description */}
-          <p className="mb-5 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-3">
+          <p className="mb-4 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-3">
             {project.description}
           </p>
 
           {/* Tech Stack */}
-          <div className="mb-5 flex flex-wrap gap-2">
-            {project.techStack.map((tech) => (
+          <div className="mb-4 flex flex-wrap gap-1.5">
+            {project.techStack.slice(0, 5).map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-[var(--card-border)] bg-[var(--text-color)]/[0.03] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
+                className="rounded-md border border-[var(--card-border)] bg-white/[0.03] px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:border-blue-500/20 transition-colors"
               >
                 {tech}
               </span>
             ))}
+            {project.techStack.length > 5 && (
+              <span className="rounded-md border border-[var(--card-border)] bg-white/[0.03] px-2.5 py-1 text-xs text-slate-500">
+                +{project.techStack.length - 5}
+              </span>
+            )}
           </div>
 
           {/* Actions */}
@@ -231,10 +259,10 @@ function ProjectCard({
               href={project.liveDemo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-500 transition-colors hover:text-blue-400"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
               onClick={(e) => e.stopPropagation()}
             >
-              <ExternalLink size={14} />
+              <ExternalLink size={13} />
               Live Demo
             </a>
             {project.github && (
@@ -242,19 +270,19 @@ function ProjectCard({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-color)]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-color)]"
                 onClick={(e) => e.stopPropagation()}
               >
-                <FaGithub size={14} />
+                <FaGithub size={13} />
                 GitHub
               </a>
             )}
             <button
-              className="ml-auto inline-flex items-center gap-1 text-sm text-[var(--text-secondary)] transition-colors group-hover:text-[var(--text-color)]"
+              className="ml-auto inline-flex items-center gap-0.5 text-xs text-[var(--text-secondary)] transition-colors hover:text-blue-400"
               onClick={onClick}
             >
               Details
-              <ChevronRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              <ChevronRight size={13} className="transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
         </div>
@@ -264,6 +292,12 @@ function ProjectCard({
 }
 
 function CaseStudyModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const visual = projectVisuals[project.id] || {
+    gradient: 'from-slate-600/20 to-slate-800/20',
+    icon: null,
+    accent: '#6B7280',
+  };
+
   return (
     <motion.div
       className="fixed inset-0 z-[70] flex items-center justify-center p-4"
@@ -273,7 +307,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
     >
       {/* Backdrop */}
       <motion.div
-        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/80 backdrop-blur-md"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -282,45 +316,48 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
 
       {/* Modal */}
       <motion.div
-        className="relative max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[var(--card-border)] bg-[var(--bg-color)] shadow-2xl p-6 sm:p-8"
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
+        className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[var(--card-border)] bg-[var(--bg-color)] shadow-2xl"
+        initial={{ opacity: 0, y: 50, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 50, scale: 0.95 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        exit={{ opacity: 0, y: 40, scale: 0.96 }}
+        transition={{ type: 'spring', damping: 28, stiffness: 320 }}
       >
-        {/* Close button */}
-        <button
-          className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--text-color)]/[0.04] border border-[var(--card-border)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--text-color)]/[0.08] hover:text-[var(--text-color)]"
-          onClick={onClose}
-          aria-label="Close case study"
-        >
-          <X size={16} />
-        </button>
+        {/* Gradient header band */}
+        <div className={`h-1.5 w-full bg-gradient-to-r ${visual.gradient} rounded-t-2xl`} />
 
-        <div>
+        <div className="p-7 sm:p-9">
+          {/* Close button */}
+          <button
+            className="absolute top-5 right-5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border)] bg-white/[0.04] text-[var(--text-secondary)] transition-all hover:bg-white/[0.08] hover:text-[var(--text-color)]"
+            onClick={onClose}
+            aria-label="Close case study"
+          >
+            <X size={15} />
+          </button>
+
           {/* Header */}
-          <div className="mb-6 pr-8">
-            <span className="mb-2 inline-block rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-500">
+          <div className="mb-7 pr-10">
+            <span className="mb-2 inline-block rounded-full bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-400">
               {project.role}
             </span>
-            <h2 className="mt-3 font-['Space_Grotesk'] text-3xl font-bold text-[var(--text-color)]">
+            <h2 className="mt-2 font-['Space_Grotesk'] text-3xl font-bold text-[var(--text-color)]">
               {project.title}
             </h2>
-            <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">{project.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{project.description}</p>
           </div>
 
           {/* Sections */}
           <div className="space-y-6">
             {project.myContribution && (
               <div>
-                <h3 className="mb-2.5 font-['Space_Grotesk'] text-lg font-semibold text-[var(--text-color)]">
+                <h3 className="mb-3 font-['Space_Grotesk'] text-base font-semibold text-[var(--text-color)]">
                   My Contribution
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.myContribution.map((contribution) => (
                     <span
                       key={contribution}
-                      className="rounded-lg bg-violet-500/10 px-3 py-1.5 text-sm font-medium text-violet-500"
+                      className="rounded-lg bg-purple-500/10 border border-purple-500/20 px-3 py-1.5 text-sm font-medium text-purple-400"
                     >
                       {contribution}
                     </span>
@@ -335,16 +372,16 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
 
             {/* Features */}
             <div>
-              <h3 className="mb-3 font-['Space_Grotesk'] text-lg font-semibold text-[var(--text-color)]">
+              <h3 className="mb-3 font-['Space_Grotesk'] text-base font-semibold text-[var(--text-color)]">
                 Features
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {project.features.map((feature) => (
                   <div
                     key={feature}
-                    className="flex items-center gap-2.5 rounded-lg bg-[var(--text-color)]/[0.03] px-3.5 py-2 text-sm text-[var(--text-secondary)] border border-[var(--card-border)]"
+                    className="flex items-center gap-2.5 rounded-lg bg-white/[0.03] border border-[var(--card-border)] px-3.5 py-2.5 text-sm text-[var(--text-secondary)]"
                   >
-                    <div className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                    <div className="h-1.5 w-1.5 rounded-full bg-blue-400" />
                     {feature}
                   </div>
                 ))}
@@ -353,14 +390,14 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
 
             {/* Tech Stack */}
             <div>
-              <h3 className="mb-3 font-['Space_Grotesk'] text-lg font-semibold text-[var(--text-color)]">
+              <h3 className="mb-3 font-['Space_Grotesk'] text-base font-semibold text-[var(--text-color)]">
                 Tech Stack
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.03] px-3.5 py-1.5 text-sm text-[var(--text-secondary)]"
+                    className="rounded-lg border border-blue-500/20 bg-blue-500/5 px-3.5 py-1.5 text-sm text-blue-300"
                   >
                     {tech}
                   </span>
@@ -368,7 +405,6 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
               </div>
             </div>
 
-            {/* Challenges */}
             <CaseStudyList title="Challenges" items={project.challenges} />
             <CaseStudyList title="Key Learnings" items={project.learnings} />
             {project.futureScope && (
@@ -381,7 +417,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
             <Button
               variant="primary"
               href={project.liveDemo}
-              icon={<ExternalLink size={16} />}
+              icon={<ExternalLink size={15} />}
             >
               Live Demo
             </Button>
@@ -389,7 +425,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
               <Button
                 variant="secondary"
                 href={project.github}
-                icon={<FaGithub size={16} />}
+                icon={<FaGithub size={15} />}
               >
                 View Code
               </Button>
@@ -404,7 +440,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
 function CaseStudySection({ title, content }: { title: string; content: string }) {
   return (
     <div>
-      <h3 className="mb-2 font-['Space_Grotesk'] text-lg font-semibold text-[var(--text-color)]">{title}</h3>
+      <h3 className="mb-2 font-['Space_Grotesk'] text-base font-semibold text-[var(--text-color)]">{title}</h3>
       <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{content}</p>
     </div>
   );
@@ -413,11 +449,11 @@ function CaseStudySection({ title, content }: { title: string; content: string }
 function CaseStudyList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <h3 className="mb-2.5 font-['Space_Grotesk'] text-lg font-semibold text-[var(--text-color)]">{title}</h3>
+      <h3 className="mb-2.5 font-['Space_Grotesk'] text-base font-semibold text-[var(--text-color)]">{title}</h3>
       <ul className="space-y-1.5">
         {items.map((item, i) => (
           <li key={i} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
-            <ChevronRight size={14} className="mt-0.5 flex-shrink-0 text-blue-500" />
+            <ChevronRight size={13} className="mt-0.5 flex-shrink-0 text-blue-400" />
             {item}
           </li>
         ))}
