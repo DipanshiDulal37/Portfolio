@@ -2,7 +2,7 @@
 // Footer — Premium footer with social links (Blue/Purple theme)
 // ============================================================
 
-import { Heart, ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { contactInfo } from '../../data/portfolio';
@@ -71,12 +71,10 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Made with love */}
+          {/* Designed & Developed by */}
           <p className="flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
-            Made with{' '}
-            <Heart size={13} className="text-rose-500 animate-pulse" fill="currentColor" />{' '}
-            by{' '}
-            <span className="font-semibold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            Designed & Developed by{' '}
+            <span className="font-semibold bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
               Dipanshi Dulal
             </span>
           </p>
