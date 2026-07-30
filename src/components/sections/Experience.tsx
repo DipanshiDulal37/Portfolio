@@ -3,7 +3,7 @@
 // ============================================================
 
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, CheckCircle2, Briefcase } from 'lucide-react';
+import { Calendar, MapPin, Briefcase } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { workExperiences } from '../../data/portfolio';
 import SectionTitle from '../ui/SectionTitle';
@@ -125,9 +125,10 @@ function WorkExperienceCard({
                 animate={isVisible ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: index * 0.15 + i * 0.07 }}
               >
-                <CheckCircle2
-                  size={15}
-                  className={`mt-0.5 flex-shrink-0 ${index === 0 ? 'text-blue-400' : 'text-purple-400'}`}
+                <span
+                  className={`mt-2 h-1.5 w-1.5 rounded-full flex-shrink-0 ${
+                    index === 0 ? 'bg-blue-400' : 'bg-purple-400'
+                  }`}
                 />
                 <span>{bullet}</span>
               </motion.div>

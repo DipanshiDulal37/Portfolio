@@ -3,7 +3,7 @@
 // ============================================================
 
 import { motion } from 'framer-motion';
-import { Calendar, Briefcase, CheckCircle2, MapPin, Zap } from 'lucide-react';
+import { Calendar, Briefcase, MapPin, Zap } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { internshipData } from '../../data/portfolio';
 import SectionTitle from '../ui/SectionTitle';
@@ -47,7 +47,7 @@ export default function Internship() {
                       {internshipData.company}
                     </h3>
                     <span className="rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400 shadow-sm shadow-green-500/20">
-                      ✓ Completed
+                      Completed
                     </span>
                   </div>
 
@@ -93,7 +93,6 @@ export default function Internship() {
                           <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
                         </div>
 
-                        <CheckCircle2 size={15} className="mt-0.5 flex-shrink-0 text-green-400" />
                         <span className="text-sm leading-relaxed text-[var(--text-secondary)]">{highlight}</span>
                       </motion.div>
                     ))}
