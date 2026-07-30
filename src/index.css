@@ -10,19 +10,19 @@
 
 /* ─── Design Tokens (Theme Variables) ────────────────────── */
 :root {
-  /* Dark theme — Deep navy background with blue/purple accents */
-  --bg-color: #0F172A;
+  /* Dark theme — Navy Blue base with Neon Pink, Magenta & Cyber Neon Black */
+  --bg-color: #080C1D;
   --text-color: #FFFFFF;
-  --text-secondary: #CBD5E1;
-  --card-bg: rgba(15, 23, 42, 0.6);
-  --card-border: rgba(59, 130, 246, 0.12);
-  --nav-bg: rgba(15, 23, 42, 0.85);
-  --glow-opacity: 0.25;
-  --accent-primary: #3B82F6;   /* Blue */
-  --accent-secondary: #8B5CF6; /* Purple */
-  --accent-green: #22C55E;     /* Green accent */
-  --accent-blue-rgb: 59, 130, 246;
-  --accent-purple-rgb: 139, 92, 246;
+  --text-secondary: #E2E8F0;
+  --card-bg: rgba(10, 15, 34, 0.7);
+  --card-border: rgba(255, 0, 127, 0.22);
+  --nav-bg: rgba(8, 12, 29, 0.88);
+  --glow-opacity: 0.35;
+  --accent-primary: #FF007F;   /* Neon Pink */
+  --accent-secondary: #D946EF; /* Magenta */
+  --accent-green: #00F5D4;     /* Neon Cyan Accent */
+  --accent-blue-rgb: 13, 23, 56;
+  --accent-purple-rgb: 217, 70, 239;
 }
 
 html.light {
@@ -57,9 +57,10 @@ html.light {
     font-family: 'Inter', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: var(--bg-color);
     background-image: 
-      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 55%),
-      radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 55%),
-      radial-gradient(at 50% 50%, rgba(34, 197, 94, 0.03) 0px, transparent 60%);
+      radial-gradient(at 0% 0%, rgba(13, 23, 56, 0.95) 0px, transparent 65%),
+      radial-gradient(at 100% 0%, rgba(255, 0, 127, 0.14) 0px, transparent 55%),
+      radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.14) 0px, transparent 60%),
+      radial-gradient(at 50% 50%, rgba(5, 5, 8, 0.85) 0px, transparent 70%);
     background-attachment: fixed;
     color: var(--text-color);
     overflow-x: hidden;
