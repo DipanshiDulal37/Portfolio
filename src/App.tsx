@@ -10,6 +10,7 @@ import ScrollProgressBar from './components/layout/ScrollProgressBar';
 import BackToTop from './components/layout/BackToTop';
 import CursorGlow from './components/effects/CursorGlow';
 import FloatingParticles from './components/effects/FloatingParticles';
+import SparkleGeometry from './components/effects/SparkleGeometry';
 import AIAssistant from './components/features/AIAssistant';
 import Hero from './components/sections/Hero';
 
@@ -40,6 +41,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[var(--bg-color)] text-[var(--text-color)] transition-colors duration-300">
       <FloatingParticles count={100} className="fixed inset-0 z-0" />
+      <SparkleGeometry className="fixed inset-0 z-0" />
       <CursorGlow />
       <ScrollProgressBar />
       <Navbar />
