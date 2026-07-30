@@ -10,33 +10,33 @@
 
 /* ─── Design Tokens (Theme Variables) ────────────────────── */
 :root {
-  /* Dark theme — Navy Blue base with Neon Pink, Magenta & Cyber Neon Black */
-  --bg-color: #080C1D;
+  /* Neon Pink Theme — Electric Neon Pink & Deep Pink Cyber Dark */
+  --bg-color: #14020E;
   --text-color: #FFFFFF;
-  --text-secondary: #E2E8F0;
-  --card-bg: rgba(10, 15, 34, 0.7);
-  --card-border: rgba(255, 0, 127, 0.22);
-  --nav-bg: rgba(8, 12, 29, 0.88);
-  --glow-opacity: 0.35;
-  --accent-primary: #FF007F;   /* Neon Pink */
-  --accent-secondary: #D946EF; /* Magenta */
-  --accent-green: #00F5D4;     /* Neon Cyan Accent */
-  --accent-blue-rgb: 13, 23, 56;
-  --accent-purple-rgb: 217, 70, 239;
+  --text-secondary: #F4E8F0;
+  --card-bg: rgba(28, 4, 21, 0.75);
+  --card-border: rgba(255, 0, 127, 0.35);
+  --nav-bg: rgba(20, 2, 14, 0.92);
+  --glow-opacity: 0.45;
+  --accent-primary: #FF007F;   /* Electric Neon Pink */
+  --accent-secondary: #FF2D95; /* Hot Neon Pink */
+  --accent-green: #FF60B5;     /* Light Sparkle Pink */
+  --accent-blue-rgb: 255, 0, 127;
+  --accent-purple-rgb: 255, 45, 149;
 }
 
 html.light {
   /* Light theme values */
-  --bg-color: #F8FAFF;
-  --text-color: #0F172A;
-  --text-secondary: #475569;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-border: rgba(59, 130, 246, 0.15);
-  --nav-bg: rgba(248, 250, 255, 0.9);
-  --glow-opacity: 0.12;
-  --accent-primary: #2563EB;
-  --accent-secondary: #7C3AED;
-  --accent-green: #16A34A;
+  --bg-color: #FFF0F6;
+  --text-color: #1A0213;
+  --text-secondary: #701A53;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(255, 0, 127, 0.25);
+  --nav-bg: rgba(255, 240, 246, 0.92);
+  --glow-opacity: 0.2;
+  --accent-primary: #D9006C;
+  --accent-secondary: #E0115F;
+  --accent-green: #C026D3;
 }
 
 /* ─── Base ───────────────────────────────────────────────── */
@@ -57,10 +57,10 @@ html.light {
     font-family: 'Inter', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: var(--bg-color);
     background-image: 
-      radial-gradient(at 0% 0%, rgba(13, 23, 56, 0.95) 0px, transparent 65%),
-      radial-gradient(at 100% 0%, rgba(255, 0, 127, 0.14) 0px, transparent 55%),
-      radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.14) 0px, transparent 60%),
-      radial-gradient(at 50% 50%, rgba(5, 5, 8, 0.85) 0px, transparent 70%);
+      radial-gradient(at 0% 0%, rgba(255, 0, 127, 0.32) 0px, transparent 65%),
+      radial-gradient(at 100% 0%, rgba(255, 20, 147, 0.25) 0px, transparent 55%),
+      radial-gradient(at 100% 100%, rgba(224, 17, 95, 0.25) 0px, transparent 60%),
+      radial-gradient(at 50% 50%, rgba(20, 2, 14, 0.95) 0px, transparent 70%);
     background-attachment: fixed;
     color: var(--text-color);
     overflow-x: hidden;

@@ -96,7 +96,7 @@ export default function FloatingParticles({ count = 140, className = '' }: Float
         lastMouseX = e.clientX;
         lastMouseY = e.clientY;
 
-        const trailColors = ['#FF007F', '#D946EF', '#FFFFFF', '#38BDF8', '#FF60B5'];
+        const trailColors = ['#FF007F', '#FF1493', '#FF2D95', '#FF60B5', '#FFFFFF', '#E0115F'];
         for (let i = 0; i < 3; i++) {
           trailRef.current.push({
             x: e.clientX - width / 2 + (Math.random() - 0.5) * 20,
@@ -122,14 +122,14 @@ export default function FloatingParticles({ count = 140, className = '' }: Float
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    // Palette: Navy Blue, Neon Pink, Magenta, Pure White Diamond Sparkle
+    // Neon Pink Theme Palette
     const glitterColors = [
-      '#FF007F', // Neon Pink
-      '#D946EF', // Magenta
-      '#FF60B5', // Bright Pink Sparkle
-      '#6366F1', // Navy Indigo Glow
+      '#FF007F', // Electric Neon Pink
+      '#FF1493', // Deep Hot Pink
+      '#FF2D95', // Vibrant Pink
+      '#FF60B5', // Bright Sparkle Pink
+      '#E0115F', // Neon Rose Pink
       '#FFFFFF', // Diamond White Sparkle
-      '#00F5D4', // Cyber Cyan Glimmer
     ];
 
     // Initialize 3D Glitter Particles
@@ -152,7 +152,7 @@ export default function FloatingParticles({ count = 140, className = '' }: Float
         color: glitterColors[colorIndex],
         twinkleSpeed: Math.random() * 0.05 + 0.02,
         twinklePhase: Math.random() * Math.PI * 2,
-        isStar: rand < 0.45, // 45% are 4-pointed sparkle stars
+        isStar: rand < 0.5, // 50% are 4-pointed sparkle stars
         starPoints: 4,
       };
     });
@@ -190,7 +190,7 @@ export default function FloatingParticles({ count = 140, className = '' }: Float
         scale: 48,
         vertices: cubeVertices,
         edges: cubeEdges,
-        color: '#FF007F', // Neon Pink
+        color: '#FF007F', // Electric Neon Pink
       },
       {
         x: 360, y: 180, z: 460,
@@ -199,7 +199,7 @@ export default function FloatingParticles({ count = 140, className = '' }: Float
         scale: 58,
         vertices: octaVertices,
         edges: octaEdges,
-        color: '#D946EF', // Magenta
+        color: '#FF1493', // Deep Hot Pink
       },
       {
         x: 290, y: -250, z: 520,
@@ -208,7 +208,7 @@ export default function FloatingParticles({ count = 140, className = '' }: Float
         scale: 42,
         vertices: cubeVertices,
         edges: cubeEdges,
-        color: '#3B82F6', // Navy Blue
+        color: '#FF2D95', // Vibrant Pink
       },
       {
         x: -280, y: 240, z: 400,
