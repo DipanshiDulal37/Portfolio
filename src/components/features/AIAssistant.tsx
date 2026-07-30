@@ -270,7 +270,7 @@ export default function AIAssistant() {
     <>
       {/* ── Floating Chat Bubble ─────────────────────────── */}
       <motion.button
-        className="fixed right-6 bottom-24 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500/30"
+        className="fixed right-3.5 sm:right-6 bottom-20 sm:bottom-24 z-50 flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/30"
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -285,7 +285,7 @@ export default function AIAssistant() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed right-6 bottom-44 z-50 flex h-[540px] w-[390px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1e]/95 shadow-2xl backdrop-blur-2xl"
+            className="fixed right-3.5 sm:right-6 bottom-36 sm:bottom-44 z-50 flex h-[500px] sm:h-[540px] w-[390px] max-w-[calc(100vw-1.75rem)] flex-col overflow-hidden rounded-2xl border border-pink-500/20 bg-[#12020D]/95 shadow-2xl backdrop-blur-2xl"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}

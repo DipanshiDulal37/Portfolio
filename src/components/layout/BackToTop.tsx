@@ -21,7 +21,7 @@ export default function BackToTop() {
     <AnimatePresence>
       {visible && (
         <motion.button
-          className="fixed right-6 bottom-6 z-50 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/25 bg-gradient-to-br from-blue-500/15 to-purple-500/15 text-blue-400 shadow-lg shadow-blue-500/10 backdrop-blur-xl transition-all hover:border-blue-500/40 hover:from-blue-500/25 hover:to-purple-500/25 hover:shadow-blue-500/20 hover:text-blue-300"
+          className="fixed right-3.5 sm:right-6 bottom-4 sm:bottom-6 z-50 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-pink-500/25 bg-gradient-to-br from-pink-500/15 to-purple-500/15 text-pink-400 shadow-lg shadow-pink-500/10 backdrop-blur-xl transition-all hover:border-pink-500/40 hover:from-pink-500/25 hover:to-purple-500/25 hover:shadow-pink-500/20 hover:text-pink-300"
           onClick={scrollToTop}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

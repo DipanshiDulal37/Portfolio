@@ -63,16 +63,16 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 w-full">
           {/* Logo */}
           <button
             onClick={() => scrollToSection('hero')}
-            className="font-['Space_Grotesk'] text-xl font-bold text-[var(--text-color)] transition-colors hover:opacity-80"
+            className="flex-shrink-0 font-['Space_Grotesk'] text-lg sm:text-xl font-bold text-[var(--text-color)] transition-colors hover:opacity-80"
           >
-            <span className="text-blue-500">&lt;</span>
+            <span className="text-pink-500">&lt;</span>
             Dipanshi
             <span className="text-purple-500">/</span>
-            <span className="text-blue-500">&gt;</span>
+            <span className="text-pink-500">&gt;</span>
           </button>
 
           {/* Desktop Menu */}
@@ -90,7 +90,7 @@ export default function Navbar() {
                 {activeSection === item.href && (
                   <motion.div
                     layoutId="activeSection"
-                    className="absolute inset-0 rounded-lg bg-blue-500/10 border border-blue-500/20"
+                    className="absolute inset-0 rounded-lg bg-pink-500/10 border border-pink-500/20"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -101,10 +101,10 @@ export default function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="ml-2 mr-1 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all hover:bg-blue-500/10 hover:border-blue-500/30"
+              className="ml-2 mr-1 flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all hover:bg-pink-500/10 hover:border-pink-500/30"
               aria-label="Toggle theme mode"
             >
-              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-500" />}
+              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-pink-500" />}
             </button>
 
             {/* Resume buttons */}
@@ -112,7 +112,7 @@ export default function Navbar() {
               href={heroData.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-all duration-300 hover:border-blue-500/30 hover:bg-blue-500/10 hover:text-blue-400"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-all duration-300 hover:border-pink-500/30 hover:bg-pink-500/10 hover:text-pink-400"
             >
               <Eye size={14} />
               Resume
@@ -120,7 +120,7 @@ export default function Navbar() {
             <a
               href={heroData.resumeUrl}
               download
-              className="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-3.5 py-2 text-sm font-bold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:brightness-110"
+              className="ml-1.5 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 px-3.5 py-2 text-sm font-bold text-white transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/25 hover:brightness-110"
             >
               <Download size={14} />
               Download
@@ -128,19 +128,19 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right Controls */}
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3 md:hidden">
             {/* Theme Toggle (Mobile) */}
             <button
               onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
               aria-label="Toggle theme mode"
             >
-              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-blue-500" />}
+              {theme === 'dark' ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-pink-500" />}
             </button>
 
             {/* Mobile Menu Button */}
             <button
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-[var(--card-border)] bg-[var(--text-color)]/[0.04] text-[var(--text-color)] transition-all"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               aria-label="Toggle navigation menu"
             >
